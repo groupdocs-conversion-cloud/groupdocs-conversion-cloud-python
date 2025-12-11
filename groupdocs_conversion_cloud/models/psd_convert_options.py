@@ -30,9 +30,7 @@ import re  # noqa: F401
 
 import six
 
-from groupdocs_conversion_cloud.models import ImageConvertOptions
-
-class PsdConvertOptions(ImageConvertOptions):
+class PsdConvertOptions(object):
     """
     Psd convert options
     """
@@ -79,12 +77,6 @@ class PsdConvertOptions(ImageConvertOptions):
             self.compression_method = compression_method
         if version is not None:
             self.version = version
-
-        base = super(PsdConvertOptions, self)
-        base.__init__(**kwargs)
-
-        self.swagger_types.update(base.swagger_types)
-        self.attribute_map.update(base.attribute_map)
     
     @property
     def channel_bits_count(self):

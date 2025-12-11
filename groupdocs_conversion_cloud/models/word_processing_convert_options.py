@@ -52,7 +52,8 @@ class WordProcessingConvertOptions(ConvertOptions):
         'zoom': 'int',
         'pdf_recognition_mode': 'str',
         'page_size': 'str',
-        'page_orientation': 'str'
+        'page_orientation': 'str',
+        'rtf_options': 'RtfConvertOptions'
     }
 
     attribute_map = {
@@ -63,10 +64,11 @@ class WordProcessingConvertOptions(ConvertOptions):
         'zoom': 'Zoom',
         'pdf_recognition_mode': 'PdfRecognitionMode',
         'page_size': 'PageSize',
-        'page_orientation': 'PageOrientation'
+        'page_orientation': 'PageOrientation',
+        'rtf_options': 'RtfOptions'
     }
 
-    def __init__(self, width=None, height=None, dpi=None, password=None, zoom=None, pdf_recognition_mode=None, page_size=None, page_orientation=None, **kwargs):  # noqa: E501
+    def __init__(self, width=None, height=None, dpi=None, password=None, zoom=None, pdf_recognition_mode=None, page_size=None, page_orientation=None, rtf_options=None, **kwargs):  # noqa: E501
         """Initializes new instance of WordProcessingConvertOptions"""  # noqa: E501
 
         self._width = None
@@ -77,6 +79,7 @@ class WordProcessingConvertOptions(ConvertOptions):
         self._pdf_recognition_mode = None
         self._page_size = None
         self._page_orientation = None
+        self._rtf_options = None
 
         if width is not None:
             self.width = width
@@ -94,6 +97,8 @@ class WordProcessingConvertOptions(ConvertOptions):
             self.page_size = page_size
         if page_orientation is not None:
             self.page_orientation = page_orientation
+        if rtf_options is not None:
+            self.rtf_options = rtf_options
 
         base = super(WordProcessingConvertOptions, self)
         base.__init__(**kwargs)
@@ -330,6 +335,30 @@ class WordProcessingConvertOptions(ConvertOptions):
             self._page_orientation = page_orientation
         else:
             self._page_orientation = allowed_values[int(page_orientation) if six.PY3 else long(page_orientation)]
+    
+    @property
+    def rtf_options(self):
+        """
+        Gets the rtf_options.  # noqa: E501
+
+        RTF specific convert options  # noqa: E501
+
+        :return: The rtf_options.  # noqa: E501
+        :rtype: RtfConvertOptions
+        """
+        return self._rtf_options
+
+    @rtf_options.setter
+    def rtf_options(self, rtf_options):
+        """
+        Sets the rtf_options.
+
+        RTF specific convert options  # noqa: E501
+
+        :param rtf_options: The rtf_options.  # noqa: E501
+        :type: RtfConvertOptions
+        """
+        self._rtf_options = rtf_options
 
     def to_dict(self):
         """Returns the model properties as a dict"""

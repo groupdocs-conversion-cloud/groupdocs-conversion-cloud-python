@@ -30,9 +30,7 @@ import re  # noqa: F401
 
 import six
 
-from groupdocs_conversion_cloud.models import ImageConvertOptions
-
-class WebpConvertOptions(ImageConvertOptions):
+class WebpConvertOptions(object):
     """
     Webp convert options
     """
@@ -59,12 +57,6 @@ class WebpConvertOptions(ImageConvertOptions):
 
         if lossless is not None:
             self.lossless = lossless
-
-        base = super(WebpConvertOptions, self)
-        base.__init__(**kwargs)
-
-        self.swagger_types.update(base.swagger_types)
-        self.attribute_map.update(base.attribute_map)
     
     @property
     def lossless(self):

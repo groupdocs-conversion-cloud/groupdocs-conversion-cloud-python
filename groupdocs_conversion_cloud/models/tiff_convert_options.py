@@ -30,9 +30,7 @@ import re  # noqa: F401
 
 import six
 
-from groupdocs_conversion_cloud.models import ImageConvertOptions
-
-class TiffConvertOptions(ImageConvertOptions):
+class TiffConvertOptions(object):
     """
     Tiff convert options
     """
@@ -59,12 +57,6 @@ class TiffConvertOptions(ImageConvertOptions):
 
         if compression is not None:
             self.compression = compression
-
-        base = super(TiffConvertOptions, self)
-        base.__init__(**kwargs)
-
-        self.swagger_types.update(base.swagger_types)
-        self.attribute_map.update(base.attribute_map)
     
     @property
     def compression(self):

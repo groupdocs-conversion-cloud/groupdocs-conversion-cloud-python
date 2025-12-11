@@ -34,21 +34,21 @@ class TestFile:
     def one_page_docx(cls):
         f = TestFile()
         f.file_name = "one-page.docx"
-        f.folder = "WordProcessing\\"
+        f.folder = "WordProcessing/"
         return f
 
     @classmethod
     def not_exist(cls):
         f = TestFile()
         f.file_name = "not-exist.docx"
-        f.folder = "somefolder\\"
+        f.folder = "somefolder/"
         return f
 
     @classmethod
     def password_protected_docx(cls):
         f = TestFile()
         f.file_name = "password-protected.docx"
-        f.folder = "WordProcessing\\"
+        f.folder = "WordProcessing/"
         f.password = "password"
         return f   
 
@@ -56,7 +56,7 @@ class TestFile:
     def four_pages_docx(cls):
         f = TestFile()
         f.file_name = "four-pages.docx"
-        f.folder = "WordProcessing\\"
+        f.folder = "WordProcessing/"
         return f
 
 

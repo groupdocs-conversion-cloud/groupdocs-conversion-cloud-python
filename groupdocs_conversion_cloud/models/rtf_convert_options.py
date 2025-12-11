@@ -30,9 +30,7 @@ import re  # noqa: F401
 
 import six
 
-from groupdocs_conversion_cloud.models import WordProcessingConvertOptions
-
-class RtfConvertOptions(WordProcessingConvertOptions):
+class RtfConvertOptions(object):
     """
     Rtf convert options
     """
@@ -59,12 +57,6 @@ class RtfConvertOptions(WordProcessingConvertOptions):
 
         if export_images_for_old_readers is not None:
             self.export_images_for_old_readers = export_images_for_old_readers
-
-        base = super(RtfConvertOptions, self)
-        base.__init__(**kwargs)
-
-        self.swagger_types.update(base.swagger_types)
-        self.attribute_map.update(base.attribute_map)
     
     @property
     def export_images_for_old_readers(self):

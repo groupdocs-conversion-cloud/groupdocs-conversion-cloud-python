@@ -34,7 +34,7 @@ from groupdocs_conversion_cloud.models import ConvertOptions
 
 class PDLConvertOptions(ConvertOptions):
     """
-    Page description langusge convert options
+    Page description language convert options
     """
 
     """
@@ -45,19 +45,83 @@ class PDLConvertOptions(ConvertOptions):
                             and the value is json key in definition.
     """
     swagger_types = {
+        'width': 'int',
+        'height': 'int'
     }
 
     attribute_map = {
+        'width': 'Width',
+        'height': 'Height'
     }
 
-    def __init__(self, **kwargs):  # noqa: E501
+    def __init__(self, width=None, height=None, **kwargs):  # noqa: E501
         """Initializes new instance of PDLConvertOptions"""  # noqa: E501
+
+        self._width = None
+        self._height = None
+
+        if width is not None:
+            self.width = width
+        if height is not None:
+            self.height = height
 
         base = super(PDLConvertOptions, self)
         base.__init__(**kwargs)
 
         self.swagger_types.update(base.swagger_types)
         self.attribute_map.update(base.attribute_map)
+    
+    @property
+    def width(self):
+        """
+        Gets the width.  # noqa: E501
+
+        Desired page width after conversion.  # noqa: E501
+
+        :return: The width.  # noqa: E501
+        :rtype: int
+        """
+        return self._width
+
+    @width.setter
+    def width(self, width):
+        """
+        Sets the width.
+
+        Desired page width after conversion.  # noqa: E501
+
+        :param width: The width.  # noqa: E501
+        :type: int
+        """
+        if width is None:
+            raise ValueError("Invalid value for `width`, must not be `None`")  # noqa: E501
+        self._width = width
+    
+    @property
+    def height(self):
+        """
+        Gets the height.  # noqa: E501
+
+        Desired page height after conversion.  # noqa: E501
+
+        :return: The height.  # noqa: E501
+        :rtype: int
+        """
+        return self._height
+
+    @height.setter
+    def height(self, height):
+        """
+        Sets the height.
+
+        Desired page height after conversion.  # noqa: E501
+
+        :param height: The height.  # noqa: E501
+        :type: int
+        """
+        if height is None:
+            raise ValueError("Invalid value for `height`, must not be `None`")  # noqa: E501
+        self._height = height
 
     def to_dict(self):
         """Returns the model properties as a dict"""

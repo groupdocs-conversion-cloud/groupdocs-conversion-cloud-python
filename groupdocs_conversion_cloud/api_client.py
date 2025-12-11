@@ -74,12 +74,12 @@ class ApiClient(object):
         self.configuration = configuration
         self.pool = None
         self.rest_client = rest.RESTClientObject(configuration)
-        self.default_headers = {'x-groupdocs-client': 'python sdk', 'x-groupdocs-version': '25.10'}
+        self.default_headers = {'x-groupdocs-client': 'python sdk', 'x-groupdocs-version': '25.12'}
         if header_name is not None:
             self.default_headers[header_name] = header_value
         self.cookie = cookie
         # Set default User-Agent.
-        self.user_agent = 'python sdk 25.10'
+        self.user_agent = 'python sdk 25.12'
 
     def __del__(self):
         if self.pool is not None:

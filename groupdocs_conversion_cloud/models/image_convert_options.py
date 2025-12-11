@@ -56,7 +56,11 @@ class ImageConvertOptions(ConvertOptions):
         'contrast': 'int',
         'gamma': 'float',
         'flip_mode': 'str',
-        'background_color': 'str'
+        'background_color': 'str',
+        'jpeg_options': 'JpgConvertOptions',
+        'psd_options': 'PsdConvertOptions',
+        'tiff_options': 'TiffConvertOptions',
+        'webp_options': 'WebpConvertOptions'
     }
 
     attribute_map = {
@@ -71,10 +75,14 @@ class ImageConvertOptions(ConvertOptions):
         'contrast': 'Contrast',
         'gamma': 'Gamma',
         'flip_mode': 'FlipMode',
-        'background_color': 'BackgroundColor'
+        'background_color': 'BackgroundColor',
+        'jpeg_options': 'JpegOptions',
+        'psd_options': 'PsdOptions',
+        'tiff_options': 'TiffOptions',
+        'webp_options': 'WebpOptions'
     }
 
-    def __init__(self, width=None, height=None, horizontal_resolution=None, vertical_resolution=None, grayscale=None, rotate_angle=None, use_pdf=None, brightness=None, contrast=None, gamma=None, flip_mode=None, background_color=None, **kwargs):  # noqa: E501
+    def __init__(self, width=None, height=None, horizontal_resolution=None, vertical_resolution=None, grayscale=None, rotate_angle=None, use_pdf=None, brightness=None, contrast=None, gamma=None, flip_mode=None, background_color=None, jpeg_options=None, psd_options=None, tiff_options=None, webp_options=None, **kwargs):  # noqa: E501
         """Initializes new instance of ImageConvertOptions"""  # noqa: E501
 
         self._width = None
@@ -89,6 +97,10 @@ class ImageConvertOptions(ConvertOptions):
         self._gamma = None
         self._flip_mode = None
         self._background_color = None
+        self._jpeg_options = None
+        self._psd_options = None
+        self._tiff_options = None
+        self._webp_options = None
 
         if width is not None:
             self.width = width
@@ -114,6 +126,14 @@ class ImageConvertOptions(ConvertOptions):
             self.flip_mode = flip_mode
         if background_color is not None:
             self.background_color = background_color
+        if jpeg_options is not None:
+            self.jpeg_options = jpeg_options
+        if psd_options is not None:
+            self.psd_options = psd_options
+        if tiff_options is not None:
+            self.tiff_options = tiff_options
+        if webp_options is not None:
+            self.webp_options = webp_options
 
         base = super(ImageConvertOptions, self)
         base.__init__(**kwargs)
@@ -438,6 +458,102 @@ class ImageConvertOptions(ConvertOptions):
         :type: str
         """
         self._background_color = background_color
+    
+    @property
+    def jpeg_options(self):
+        """
+        Gets the jpeg_options.  # noqa: E501
+
+        Options for converting to Jpeg-compatible image  # noqa: E501
+
+        :return: The jpeg_options.  # noqa: E501
+        :rtype: JpgConvertOptions
+        """
+        return self._jpeg_options
+
+    @jpeg_options.setter
+    def jpeg_options(self, jpeg_options):
+        """
+        Sets the jpeg_options.
+
+        Options for converting to Jpeg-compatible image  # noqa: E501
+
+        :param jpeg_options: The jpeg_options.  # noqa: E501
+        :type: JpgConvertOptions
+        """
+        self._jpeg_options = jpeg_options
+    
+    @property
+    def psd_options(self):
+        """
+        Gets the psd_options.  # noqa: E501
+
+        Options for converting to PSD-compatible image  # noqa: E501
+
+        :return: The psd_options.  # noqa: E501
+        :rtype: PsdConvertOptions
+        """
+        return self._psd_options
+
+    @psd_options.setter
+    def psd_options(self, psd_options):
+        """
+        Sets the psd_options.
+
+        Options for converting to PSD-compatible image  # noqa: E501
+
+        :param psd_options: The psd_options.  # noqa: E501
+        :type: PsdConvertOptions
+        """
+        self._psd_options = psd_options
+    
+    @property
+    def tiff_options(self):
+        """
+        Gets the tiff_options.  # noqa: E501
+
+        Options for converting to Tiff-compatible image  # noqa: E501
+
+        :return: The tiff_options.  # noqa: E501
+        :rtype: TiffConvertOptions
+        """
+        return self._tiff_options
+
+    @tiff_options.setter
+    def tiff_options(self, tiff_options):
+        """
+        Sets the tiff_options.
+
+        Options for converting to Tiff-compatible image  # noqa: E501
+
+        :param tiff_options: The tiff_options.  # noqa: E501
+        :type: TiffConvertOptions
+        """
+        self._tiff_options = tiff_options
+    
+    @property
+    def webp_options(self):
+        """
+        Gets the webp_options.  # noqa: E501
+
+        Options for converting to WebP-compatible image  # noqa: E501
+
+        :return: The webp_options.  # noqa: E501
+        :rtype: WebpConvertOptions
+        """
+        return self._webp_options
+
+    @webp_options.setter
+    def webp_options(self, webp_options):
+        """
+        Sets the webp_options.
+
+        Options for converting to WebP-compatible image  # noqa: E501
+
+        :param webp_options: The webp_options.  # noqa: E501
+        :type: WebpConvertOptions
+        """
+        self._webp_options = webp_options
 
     def to_dict(self):
         """Returns the model properties as a dict"""

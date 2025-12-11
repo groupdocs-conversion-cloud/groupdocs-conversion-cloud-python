@@ -1,7 +1,7 @@
 # coding: utf-8
 
 # -----------------------------------------------------------------------------------
-# <copyright company="Aspose Pty Ltd" file="DcmConvertOptions.py">
+# <copyright company="Aspose Pty Ltd" file="ThreeDConvertOptions.py">
 #   Copyright (c) Aspose Pty Ltd
 # </copyright>
 # <summary>
@@ -30,11 +30,11 @@ import re  # noqa: F401
 
 import six
 
-from groupdocs_conversion_cloud.models import ImageConvertOptions
+from groupdocs_conversion_cloud.models import ConvertOptions
 
-class DcmConvertOptions(ImageConvertOptions):
+class ThreeDConvertOptions(ConvertOptions):
     """
-    Dcm convert options
+    Options for to 3d conversion
     """
 
     """
@@ -51,9 +51,9 @@ class DcmConvertOptions(ImageConvertOptions):
     }
 
     def __init__(self, **kwargs):  # noqa: E501
-        """Initializes new instance of DcmConvertOptions"""  # noqa: E501
+        """Initializes new instance of ThreeDConvertOptions"""  # noqa: E501
 
-        base = super(DcmConvertOptions, self)
+        base = super(ThreeDConvertOptions, self)
         base.__init__(**kwargs)
 
         self.swagger_types.update(base.swagger_types)
@@ -93,7 +93,7 @@ class DcmConvertOptions(ImageConvertOptions):
 
     def __eq__(self, other):
         """Returns true if both objects are equal"""
-        if not isinstance(other, DcmConvertOptions):
+        if not isinstance(other, ThreeDConvertOptions):
             return False
 
         return self.__dict__ == other.__dict__

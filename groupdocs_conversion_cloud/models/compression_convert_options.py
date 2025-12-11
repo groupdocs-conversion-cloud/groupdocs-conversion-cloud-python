@@ -1,7 +1,7 @@
 # coding: utf-8
 
 # -----------------------------------------------------------------------------------
-# <copyright company="Aspose Pty Ltd" file="PptxConvertOptions.py">
+# <copyright company="Aspose Pty Ltd" file="CompressionConvertOptions.py">
 #   Copyright (c) Aspose Pty Ltd
 # </copyright>
 # <summary>
@@ -30,11 +30,11 @@ import re  # noqa: F401
 
 import six
 
-from groupdocs_conversion_cloud.models import PresentationConvertOptions
+from groupdocs_conversion_cloud.models import ConvertOptions
 
-class PptxConvertOptions(PresentationConvertOptions):
+class CompressionConvertOptions(ConvertOptions):
     """
-    Pptx convert options
+    Options for to zip conversion
     """
 
     """
@@ -45,19 +45,50 @@ class PptxConvertOptions(PresentationConvertOptions):
                             and the value is json key in definition.
     """
     swagger_types = {
+        'password': 'str'
     }
 
     attribute_map = {
+        'password': 'Password'
     }
 
-    def __init__(self, **kwargs):  # noqa: E501
-        """Initializes new instance of PptxConvertOptions"""  # noqa: E501
+    def __init__(self, password=None, **kwargs):  # noqa: E501
+        """Initializes new instance of CompressionConvertOptions"""  # noqa: E501
 
-        base = super(PptxConvertOptions, self)
+        self._password = None
+
+        if password is not None:
+            self.password = password
+
+        base = super(CompressionConvertOptions, self)
         base.__init__(**kwargs)
 
         self.swagger_types.update(base.swagger_types)
         self.attribute_map.update(base.attribute_map)
+    
+    @property
+    def password(self):
+        """
+        Gets the password.  # noqa: E501
+
+        Set this property if you want to protect the converted document with a password  # noqa: E501
+
+        :return: The password.  # noqa: E501
+        :rtype: str
+        """
+        return self._password
+
+    @password.setter
+    def password(self, password):
+        """
+        Sets the password.
+
+        Set this property if you want to protect the converted document with a password  # noqa: E501
+
+        :param password: The password.  # noqa: E501
+        :type: str
+        """
+        self._password = password
 
     def to_dict(self):
         """Returns the model properties as a dict"""
@@ -93,7 +124,7 @@ class PptxConvertOptions(PresentationConvertOptions):
 
     def __eq__(self, other):
         """Returns true if both objects are equal"""
-        if not isinstance(other, PptxConvertOptions):
+        if not isinstance(other, CompressionConvertOptions):
             return False
 
         return self.__dict__ == other.__dict__

@@ -1,7 +1,7 @@
 # coding: utf-8
 
 # -----------------------------------------------------------------------------------
-# <copyright company="Aspose Pty Ltd" file="DocmConvertOptions.py">
+# <copyright company="Aspose Pty Ltd" file="FinanceConvertOptions.py">
 #   Copyright (c) Aspose Pty Ltd
 # </copyright>
 # <summary>
@@ -30,11 +30,11 @@ import re  # noqa: F401
 
 import six
 
-from groupdocs_conversion_cloud.models import WordProcessingConvertOptions
+from groupdocs_conversion_cloud.models import ConvertOptions
 
-class DocmConvertOptions(WordProcessingConvertOptions):
+class FinanceConvertOptions(ConvertOptions):
     """
-    Docm convert options
+    Options for to Finance conversion
     """
 
     """
@@ -51,9 +51,9 @@ class DocmConvertOptions(WordProcessingConvertOptions):
     }
 
     def __init__(self, **kwargs):  # noqa: E501
-        """Initializes new instance of DocmConvertOptions"""  # noqa: E501
+        """Initializes new instance of FinanceConvertOptions"""  # noqa: E501
 
-        base = super(DocmConvertOptions, self)
+        base = super(FinanceConvertOptions, self)
         base.__init__(**kwargs)
 
         self.swagger_types.update(base.swagger_types)
@@ -93,7 +93,7 @@ class DocmConvertOptions(WordProcessingConvertOptions):
 
     def __eq__(self, other):
         """Returns true if both objects are equal"""
-        if not isinstance(other, DocmConvertOptions):
+        if not isinstance(other, FinanceConvertOptions):
             return False
 
         return self.__dict__ == other.__dict__

@@ -1,7 +1,7 @@
 # coding: utf-8
 
 # -----------------------------------------------------------------------------------
-# <copyright company="Aspose Pty Ltd" file="J2kConvertOptions.py">
+# <copyright company="Aspose Pty Ltd" file="ProjectManagementConvertOptions.py">
 #   Copyright (c) Aspose Pty Ltd
 # </copyright>
 # <summary>
@@ -30,11 +30,11 @@ import re  # noqa: F401
 
 import six
 
-from groupdocs_conversion_cloud.models import JpgConvertOptions
+from groupdocs_conversion_cloud.models import ConvertOptions
 
-class J2kConvertOptions(JpgConvertOptions):
+class ProjectManagementConvertOptions(ConvertOptions):
     """
-    J2k convert options
+    Options for to ProjectManagement conversion
     """
 
     """
@@ -51,9 +51,9 @@ class J2kConvertOptions(JpgConvertOptions):
     }
 
     def __init__(self, **kwargs):  # noqa: E501
-        """Initializes new instance of J2kConvertOptions"""  # noqa: E501
+        """Initializes new instance of ProjectManagementConvertOptions"""  # noqa: E501
 
-        base = super(J2kConvertOptions, self)
+        base = super(ProjectManagementConvertOptions, self)
         base.__init__(**kwargs)
 
         self.swagger_types.update(base.swagger_types)
@@ -93,7 +93,7 @@ class J2kConvertOptions(JpgConvertOptions):
 
     def __eq__(self, other):
         """Returns true if both objects are equal"""
-        if not isinstance(other, J2kConvertOptions):
+        if not isinstance(other, ProjectManagementConvertOptions):
             return False
 
         return self.__dict__ == other.__dict__

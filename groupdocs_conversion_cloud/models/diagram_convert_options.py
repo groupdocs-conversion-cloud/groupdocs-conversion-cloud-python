@@ -1,7 +1,7 @@
 # coding: utf-8
 
 # -----------------------------------------------------------------------------------
-# <copyright company="Aspose Pty Ltd" file="XlsConvertOptions.py">
+# <copyright company="Aspose Pty Ltd" file="DiagramConvertOptions.py">
 #   Copyright (c) Aspose Pty Ltd
 # </copyright>
 # <summary>
@@ -30,11 +30,11 @@ import re  # noqa: F401
 
 import six
 
-from groupdocs_conversion_cloud.models import SpreadsheetConvertOptions
+from groupdocs_conversion_cloud.models import ConvertOptions
 
-class XlsConvertOptions(SpreadsheetConvertOptions):
+class DiagramConvertOptions(ConvertOptions):
     """
-    Xls convert options
+    Options for to Diagram conversion
     """
 
     """
@@ -45,19 +45,52 @@ class XlsConvertOptions(SpreadsheetConvertOptions):
                             and the value is json key in definition.
     """
     swagger_types = {
+        'auto_fit_page_to_drawing_content': 'bool'
     }
 
     attribute_map = {
+        'auto_fit_page_to_drawing_content': 'AutoFitPageToDrawingContent'
     }
 
-    def __init__(self, **kwargs):  # noqa: E501
-        """Initializes new instance of XlsConvertOptions"""  # noqa: E501
+    def __init__(self, auto_fit_page_to_drawing_content=None, **kwargs):  # noqa: E501
+        """Initializes new instance of DiagramConvertOptions"""  # noqa: E501
 
-        base = super(XlsConvertOptions, self)
+        self._auto_fit_page_to_drawing_content = None
+
+        if auto_fit_page_to_drawing_content is not None:
+            self.auto_fit_page_to_drawing_content = auto_fit_page_to_drawing_content
+
+        base = super(DiagramConvertOptions, self)
         base.__init__(**kwargs)
 
         self.swagger_types.update(base.swagger_types)
         self.attribute_map.update(base.attribute_map)
+    
+    @property
+    def auto_fit_page_to_drawing_content(self):
+        """
+        Gets the auto_fit_page_to_drawing_content.  # noqa: E501
+
+        Gets or sets a value indicating whether to enlarge the page to fit the drawing content.  # noqa: E501
+
+        :return: The auto_fit_page_to_drawing_content.  # noqa: E501
+        :rtype: bool
+        """
+        return self._auto_fit_page_to_drawing_content
+
+    @auto_fit_page_to_drawing_content.setter
+    def auto_fit_page_to_drawing_content(self, auto_fit_page_to_drawing_content):
+        """
+        Sets the auto_fit_page_to_drawing_content.
+
+        Gets or sets a value indicating whether to enlarge the page to fit the drawing content.  # noqa: E501
+
+        :param auto_fit_page_to_drawing_content: The auto_fit_page_to_drawing_content.  # noqa: E501
+        :type: bool
+        """
+        if auto_fit_page_to_drawing_content is None:
+            raise ValueError("Invalid value for `auto_fit_page_to_drawing_content`, must not be `None`")  # noqa: E501
+        self._auto_fit_page_to_drawing_content = auto_fit_page_to_drawing_content
 
     def to_dict(self):
         """Returns the model properties as a dict"""
@@ -93,7 +126,7 @@ class XlsConvertOptions(SpreadsheetConvertOptions):
 
     def __eq__(self, other):
         """Returns true if both objects are equal"""
-        if not isinstance(other, XlsConvertOptions):
+        if not isinstance(other, DiagramConvertOptions):
             return False
 
         return self.__dict__ == other.__dict__
