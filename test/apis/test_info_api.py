@@ -66,7 +66,8 @@ class TestInfoApi(TestContext):
         request = GetDocumentMetadataRequest(file_path)
         with self.assertRaises(ApiException) as context:
             self.info_api.get_document_metadata(request)            
-        self.assertTrue("AmazonS3 Storage exception: The specified key does not exist." in context.exception.message)
+        self.assertTrue("AmazonS3 Storage exception" in context.exception.message)
+        self.assertTrue(test_file.file_name in context.exception.message)
 
 if __name__ == '__main__':
     unittest.main()

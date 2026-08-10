@@ -6,7 +6,7 @@ import datetime
 from setuptools import setup, find_packages  # noqa: H301
 
 NAME = "groupdocs-conversion-cloud"
-VERSION = "26.4"
+VERSION = "26.8"
 
 # Append current time to the version when publishing to test environment
 if "--test" in sys.argv:
