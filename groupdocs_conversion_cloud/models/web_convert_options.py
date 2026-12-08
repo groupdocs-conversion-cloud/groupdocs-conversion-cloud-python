@@ -48,23 +48,26 @@ class WebConvertOptions(ConvertOptions):
         'use_pdf': 'bool',
         'fixed_layout': 'bool',
         'fixed_layout_show_borders': 'bool',
-        'zoom': 'int'
+        'zoom': 'int',
+        'slide_show': 'bool'
     }
 
     attribute_map = {
         'use_pdf': 'UsePdf',
         'fixed_layout': 'FixedLayout',
         'fixed_layout_show_borders': 'FixedLayoutShowBorders',
-        'zoom': 'Zoom'
+        'zoom': 'Zoom',
+        'slide_show': 'SlideShow'
     }
 
-    def __init__(self, use_pdf=None, fixed_layout=None, fixed_layout_show_borders=None, zoom=None, **kwargs):  # noqa: E501
+    def __init__(self, use_pdf=None, fixed_layout=None, fixed_layout_show_borders=None, zoom=None, slide_show=None, **kwargs):  # noqa: E501
         """Initializes new instance of WebConvertOptions"""  # noqa: E501
 
         self._use_pdf = None
         self._fixed_layout = None
         self._fixed_layout_show_borders = None
         self._zoom = None
+        self._slide_show = None
 
         if use_pdf is not None:
             self.use_pdf = use_pdf
@@ -74,6 +77,8 @@ class WebConvertOptions(ConvertOptions):
             self.fixed_layout_show_borders = fixed_layout_show_borders
         if zoom is not None:
             self.zoom = zoom
+        if slide_show is not None:
+            self.slide_show = slide_show
 
         base = super(WebConvertOptions, self)
         base.__init__(**kwargs)
@@ -184,6 +189,32 @@ class WebConvertOptions(ConvertOptions):
         if zoom is None:
             raise ValueError("Invalid value for `zoom`, must not be `None`")  # noqa: E501
         self._zoom = zoom
+    
+    @property
+    def slide_show(self):
+        """
+        Gets the slide_show.  # noqa: E501
+
+        Converts a presentation into a single self-contained HTML slideshow with slide transitions and animations, instead of a static page. Applies only to presentation sources and is ignored for every other conversion. The page loads its two slideshow scripts from a CDN. Cannot be combined with UsePdf, MHT/MHTML targets, a watermark or a Zoom other than 100. Default: false  # noqa: E501
+
+        :return: The slide_show.  # noqa: E501
+        :rtype: bool
+        """
+        return self._slide_show
+
+    @slide_show.setter
+    def slide_show(self, slide_show):
+        """
+        Sets the slide_show.
+
+        Converts a presentation into a single self-contained HTML slideshow with slide transitions and animations, instead of a static page. Applies only to presentation sources and is ignored for every other conversion. The page loads its two slideshow scripts from a CDN. Cannot be combined with UsePdf, MHT/MHTML targets, a watermark or a Zoom other than 100. Default: false  # noqa: E501
+
+        :param slide_show: The slide_show.  # noqa: E501
+        :type: bool
+        """
+        if slide_show is None:
+            raise ValueError("Invalid value for `slide_show`, must not be `None`")  # noqa: E501
+        self._slide_show = slide_show
 
     def to_dict(self):
         """Returns the model properties as a dict"""

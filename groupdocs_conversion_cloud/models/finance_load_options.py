@@ -45,19 +45,52 @@ class FinanceLoadOptions(LoadOptions):
                             and the value is json key in definition.
     """
     swagger_types = {
+        'skip_external_resources': 'bool'
     }
 
     attribute_map = {
+        'skip_external_resources': 'SkipExternalResources'
     }
 
-    def __init__(self, **kwargs):  # noqa: E501
+    def __init__(self, skip_external_resources=None, **kwargs):  # noqa: E501
         """Initializes new instance of FinanceLoadOptions"""  # noqa: E501
+
+        self._skip_external_resources = None
+
+        if skip_external_resources is not None:
+            self.skip_external_resources = skip_external_resources
 
         base = super(FinanceLoadOptions, self)
         base.__init__(**kwargs)
 
         self.swagger_types.update(base.swagger_types)
         self.attribute_map.update(base.attribute_map)
+    
+    @property
+    def skip_external_resources(self):
+        """
+        Gets the skip_external_resources.  # noqa: E501
+
+        If true, external resources referenced by the document are not loaded. Local files are never loaded, and remote resources only from public addresses. Default: true  # noqa: E501
+
+        :return: The skip_external_resources.  # noqa: E501
+        :rtype: bool
+        """
+        return self._skip_external_resources
+
+    @skip_external_resources.setter
+    def skip_external_resources(self, skip_external_resources):
+        """
+        Sets the skip_external_resources.
+
+        If true, external resources referenced by the document are not loaded. Local files are never loaded, and remote resources only from public addresses. Default: true  # noqa: E501
+
+        :param skip_external_resources: The skip_external_resources.  # noqa: E501
+        :type: bool
+        """
+        if skip_external_resources is None:
+            raise ValueError("Invalid value for `skip_external_resources`, must not be `None`")  # noqa: E501
+        self._skip_external_resources = skip_external_resources
 
     def to_dict(self):
         """Returns the model properties as a dict"""

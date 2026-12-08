@@ -53,7 +53,8 @@ class WordProcessingConvertOptions(ConvertOptions):
         'pdf_recognition_mode': 'str',
         'page_size': 'str',
         'page_orientation': 'str',
-        'rtf_options': 'RtfConvertOptions'
+        'rtf_options': 'RtfConvertOptions',
+        'markdown_options': 'MarkdownConvertOptions'
     }
 
     attribute_map = {
@@ -65,10 +66,11 @@ class WordProcessingConvertOptions(ConvertOptions):
         'pdf_recognition_mode': 'PdfRecognitionMode',
         'page_size': 'PageSize',
         'page_orientation': 'PageOrientation',
-        'rtf_options': 'RtfOptions'
+        'rtf_options': 'RtfOptions',
+        'markdown_options': 'MarkdownOptions'
     }
 
-    def __init__(self, width=None, height=None, dpi=None, password=None, zoom=None, pdf_recognition_mode=None, page_size=None, page_orientation=None, rtf_options=None, **kwargs):  # noqa: E501
+    def __init__(self, width=None, height=None, dpi=None, password=None, zoom=None, pdf_recognition_mode=None, page_size=None, page_orientation=None, rtf_options=None, markdown_options=None, **kwargs):  # noqa: E501
         """Initializes new instance of WordProcessingConvertOptions"""  # noqa: E501
 
         self._width = None
@@ -80,6 +82,7 @@ class WordProcessingConvertOptions(ConvertOptions):
         self._page_size = None
         self._page_orientation = None
         self._rtf_options = None
+        self._markdown_options = None
 
         if width is not None:
             self.width = width
@@ -99,6 +102,8 @@ class WordProcessingConvertOptions(ConvertOptions):
             self.page_orientation = page_orientation
         if rtf_options is not None:
             self.rtf_options = rtf_options
+        if markdown_options is not None:
+            self.markdown_options = markdown_options
 
         base = super(WordProcessingConvertOptions, self)
         base.__init__(**kwargs)
@@ -239,7 +244,7 @@ class WordProcessingConvertOptions(ConvertOptions):
         """
         Gets the pdf_recognition_mode.  # noqa: E501
 
-        Recognition mode when converting from pdf  # noqa: E501
+        Recognition mode when converting from PDF, including web documents loaded with UsePdf. Textbox keeps the original look and graphics; Flow produces a more editable document. If omitted, Textbox is used, but a request without any ConvertOptions uses Flow. Set it explicitly to get the same result either way.  # noqa: E501
 
         :return: The pdf_recognition_mode.  # noqa: E501
         :rtype: str
@@ -251,7 +256,7 @@ class WordProcessingConvertOptions(ConvertOptions):
         """
         Sets the pdf_recognition_mode.
 
-        Recognition mode when converting from pdf  # noqa: E501
+        Recognition mode when converting from PDF, including web documents loaded with UsePdf. Textbox keeps the original look and graphics; Flow produces a more editable document. If omitted, Textbox is used, but a request without any ConvertOptions uses Flow. Set it explicitly to get the same result either way.  # noqa: E501
 
         :param pdf_recognition_mode: The pdf_recognition_mode.  # noqa: E501
         :type: str
@@ -359,6 +364,30 @@ class WordProcessingConvertOptions(ConvertOptions):
         :type: RtfConvertOptions
         """
         self._rtf_options = rtf_options
+    
+    @property
+    def markdown_options(self):
+        """
+        Gets the markdown_options.  # noqa: E501
+
+        Markdown specific convert options  # noqa: E501
+
+        :return: The markdown_options.  # noqa: E501
+        :rtype: MarkdownConvertOptions
+        """
+        return self._markdown_options
+
+    @markdown_options.setter
+    def markdown_options(self, markdown_options):
+        """
+        Sets the markdown_options.
+
+        Markdown specific convert options  # noqa: E501
+
+        :param markdown_options: The markdown_options.  # noqa: E501
+        :type: MarkdownConvertOptions
+        """
+        self._markdown_options = markdown_options
 
     def to_dict(self):
         """Returns the model properties as a dict"""

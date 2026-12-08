@@ -185,7 +185,7 @@ class WebLoadOptions(LoadOptions):
         """
         Gets the skip_external_resources.  # noqa: E501
 
-        If true all external resource will not be loading  # noqa: E501
+        If true, external resources (remote URLs) referenced by the document are not loaded. Default: true in GroupDocs Cloud, false in the self-hosted service. Local files are never loaded, and remote resources only from public addresses.  # noqa: E501
 
         :return: The skip_external_resources.  # noqa: E501
         :rtype: bool
@@ -197,7 +197,7 @@ class WebLoadOptions(LoadOptions):
         """
         Sets the skip_external_resources.
 
-        If true all external resource will not be loading  # noqa: E501
+        If true, external resources (remote URLs) referenced by the document are not loaded. Default: true in GroupDocs Cloud, false in the self-hosted service. Local files are never loaded, and remote resources only from public addresses.  # noqa: E501
 
         :param skip_external_resources: The skip_external_resources.  # noqa: E501
         :type: bool

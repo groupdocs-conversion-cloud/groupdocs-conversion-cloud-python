@@ -46,6 +46,7 @@ class CadLoadOptions(LoadOptions):
     """
     swagger_types = {
         'layout_names': 'list[str]',
+        'layout_scope': 'str',
         'draw_type': 'str',
         'draw_color': 'str',
         'background_color': 'str'
@@ -53,21 +54,25 @@ class CadLoadOptions(LoadOptions):
 
     attribute_map = {
         'layout_names': 'LayoutNames',
+        'layout_scope': 'LayoutScope',
         'draw_type': 'DrawType',
         'draw_color': 'DrawColor',
         'background_color': 'BackgroundColor'
     }
 
-    def __init__(self, layout_names=None, draw_type=None, draw_color=None, background_color=None, **kwargs):  # noqa: E501
+    def __init__(self, layout_names=None, layout_scope=None, draw_type=None, draw_color=None, background_color=None, **kwargs):  # noqa: E501
         """Initializes new instance of CadLoadOptions"""  # noqa: E501
 
         self._layout_names = None
+        self._layout_scope = None
         self._draw_type = None
         self._draw_color = None
         self._background_color = None
 
         if layout_names is not None:
             self.layout_names = layout_names
+        if layout_scope is not None:
+            self.layout_scope = layout_scope
         if draw_type is not None:
             self.draw_type = draw_type
         if draw_color is not None:
@@ -104,6 +109,40 @@ class CadLoadOptions(LoadOptions):
         :type: list[str]
         """
         self._layout_names = layout_names
+    
+    @property
+    def layout_scope(self):
+        """
+        Gets the layout_scope.  # noqa: E501
+
+        Which drawing spaces are converted: Both (default), Model or Layouts. Ignored when LayoutNames is set. A scope that selects none of the drawing's sheets fails the request.  # noqa: E501
+
+        :return: The layout_scope.  # noqa: E501
+        :rtype: str
+        """
+        return self._layout_scope
+
+    @layout_scope.setter
+    def layout_scope(self, layout_scope):
+        """
+        Sets the layout_scope.
+
+        Which drawing spaces are converted: Both (default), Model or Layouts. Ignored when LayoutNames is set. A scope that selects none of the drawing's sheets fails the request.  # noqa: E501
+
+        :param layout_scope: The layout_scope.  # noqa: E501
+        :type: str
+        """
+        if layout_scope is None:
+            raise ValueError("Invalid value for `layout_scope`, must not be `None`")  # noqa: E501
+        allowed_values = ["Both", "Model", "Layouts"]  # noqa: E501
+        if not layout_scope.isdigit():	
+            if layout_scope not in allowed_values:
+                raise ValueError(
+                    "Invalid value for `layout_scope` ({0}), must be one of {1}"  # noqa: E501
+                    .format(layout_scope, allowed_values))
+            self._layout_scope = layout_scope
+        else:
+            self._layout_scope = allowed_values[int(layout_scope) if six.PY3 else long(layout_scope)]
     
     @property
     def draw_type(self):

@@ -100,7 +100,7 @@ class PersonalStorageLoadOptions(LoadOptions):
         """
         Gets the depth.  # noqa: E501
 
-        Controls how many levels in depth to perform conversion  # noqa: E501
+        How many levels of contained documents are converted: 1 converts the messages in the folder, 2 also their attachments, and so on. 0 (the default) uses the engine default, 3. A negative value converts no contained document.  # noqa: E501
 
         :return: The depth.  # noqa: E501
         :rtype: int
@@ -112,7 +112,7 @@ class PersonalStorageLoadOptions(LoadOptions):
         """
         Sets the depth.
 
-        Controls how many levels in depth to perform conversion  # noqa: E501
+        How many levels of contained documents are converted: 1 converts the messages in the folder, 2 also their attachments, and so on. 0 (the default) uses the engine default, 3. A negative value converts no contained document.  # noqa: E501
 
         :param depth: The depth.  # noqa: E501
         :type: int

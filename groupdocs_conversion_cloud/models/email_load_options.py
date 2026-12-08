@@ -58,7 +58,9 @@ class EmailLoadOptions(LoadOptions):
         'display_from_email_address': 'bool',
         'display_header': 'bool',
         'default_font': 'str',
-        'font_substitutes': 'dict(str, str)'
+        'font_substitutes': 'dict(str, str)',
+        'merge_attachments': 'bool',
+        'page_layout': 'str'
     }
 
     attribute_map = {
@@ -75,10 +77,12 @@ class EmailLoadOptions(LoadOptions):
         'display_from_email_address': 'DisplayFromEmailAddress',
         'display_header': 'DisplayHeader',
         'default_font': 'DefaultFont',
-        'font_substitutes': 'FontSubstitutes'
+        'font_substitutes': 'FontSubstitutes',
+        'merge_attachments': 'MergeAttachments',
+        'page_layout': 'PageLayout'
     }
 
-    def __init__(self, preserve_original_date=None, field_labels=None, time_zone_offset=None, display_sent=None, display_subject=None, display_attachments=None, display_email_addresses=None, display_bcc_email_address=None, display_cc_email_address=None, display_to_email_address=None, display_from_email_address=None, display_header=None, default_font=None, font_substitutes=None, **kwargs):  # noqa: E501
+    def __init__(self, preserve_original_date=None, field_labels=None, time_zone_offset=None, display_sent=None, display_subject=None, display_attachments=None, display_email_addresses=None, display_bcc_email_address=None, display_cc_email_address=None, display_to_email_address=None, display_from_email_address=None, display_header=None, default_font=None, font_substitutes=None, merge_attachments=None, page_layout=None, **kwargs):  # noqa: E501
         """Initializes new instance of EmailLoadOptions"""  # noqa: E501
 
         self._preserve_original_date = None
@@ -95,6 +99,8 @@ class EmailLoadOptions(LoadOptions):
         self._display_header = None
         self._default_font = None
         self._font_substitutes = None
+        self._merge_attachments = None
+        self._page_layout = None
 
         if preserve_original_date is not None:
             self.preserve_original_date = preserve_original_date
@@ -124,6 +130,10 @@ class EmailLoadOptions(LoadOptions):
             self.default_font = default_font
         if font_substitutes is not None:
             self.font_substitutes = font_substitutes
+        if merge_attachments is not None:
+            self.merge_attachments = merge_attachments
+        if page_layout is not None:
+            self.page_layout = page_layout
 
         base = super(EmailLoadOptions, self)
         base.__init__(**kwargs)
@@ -484,6 +494,66 @@ class EmailLoadOptions(LoadOptions):
         :type: dict(str, str)
         """
         self._font_substitutes = font_substitutes
+    
+    @property
+    def merge_attachments(self):
+        """
+        Gets the merge_attachments.  # noqa: E501
+
+        When converting an EML, EMLX or MSG message to PDF, merges the message body and its attachments into one PDF with a bookmark per part. Attachments that cannot be converted to PDF are skipped. Only PDF is supported as the target format when enabled. Default: false  # noqa: E501
+
+        :return: The merge_attachments.  # noqa: E501
+        :rtype: bool
+        """
+        return self._merge_attachments
+
+    @merge_attachments.setter
+    def merge_attachments(self, merge_attachments):
+        """
+        Sets the merge_attachments.
+
+        When converting an EML, EMLX or MSG message to PDF, merges the message body and its attachments into one PDF with a bookmark per part. Attachments that cannot be converted to PDF are skipped. Only PDF is supported as the target format when enabled. Default: false  # noqa: E501
+
+        :param merge_attachments: The merge_attachments.  # noqa: E501
+        :type: bool
+        """
+        if merge_attachments is None:
+            raise ValueError("Invalid value for `merge_attachments`, must not be `None`")  # noqa: E501
+        self._merge_attachments = merge_attachments
+    
+    @property
+    def page_layout(self):
+        """
+        Gets the page_layout.  # noqa: E501
+
+        Specifies the page layout of the message body. ScaleToPageWidth shrinks wide content, such as wide tables, to fit the page instead of clipping it. Default: None  # noqa: E501
+
+        :return: The page_layout.  # noqa: E501
+        :rtype: str
+        """
+        return self._page_layout
+
+    @page_layout.setter
+    def page_layout(self, page_layout):
+        """
+        Sets the page_layout.
+
+        Specifies the page layout of the message body. ScaleToPageWidth shrinks wide content, such as wide tables, to fit the page instead of clipping it. Default: None  # noqa: E501
+
+        :param page_layout: The page_layout.  # noqa: E501
+        :type: str
+        """
+        if page_layout is None:
+            raise ValueError("Invalid value for `page_layout`, must not be `None`")  # noqa: E501
+        allowed_values = ["None", "ScaleToPageWidth", "ScaleToPageHeight"]  # noqa: E501
+        if not page_layout.isdigit():	
+            if page_layout not in allowed_values:
+                raise ValueError(
+                    "Invalid value for `page_layout` ({0}), must be one of {1}"  # noqa: E501
+                    .format(page_layout, allowed_values))
+            self._page_layout = page_layout
+        else:
+            self._page_layout = allowed_values[int(page_layout) if six.PY3 else long(page_layout)]
 
     def to_dict(self):
         """Returns the model properties as a dict"""
